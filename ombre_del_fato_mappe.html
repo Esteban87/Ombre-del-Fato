@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>OMBRE DEL FATO — Mappe di test</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#0a0a08;color:#c9c39a;font-family:"Courier New",monospace;font-size:13px;padding:12px;}
+h1{color:#d8c878;font-size:16px;letter-spacing:3px;margin-bottom:4px;}
+.sub{color:#7d7860;font-size:11px;margin-bottom:20px;}
+.mapwrap{margin-bottom:32px;}
+h2{color:#9a86c9;font-size:13px;letter-spacing:2px;border-bottom:1px solid #5a5340;
+   padding-bottom:3px;margin-bottom:10px;}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:10px;font-size:11px;color:#7d7860;}
+.legend span b{font-weight:bold;}
+canvas{display:block;border:2px solid #5a5340;image-rendering:pixelated;}
+.coords{font-size:10px;color:#5a5340;margin-top:4px;}
+#tooltip{position:fixed;top:8px;right:8px;background:#11110d;border:1px solid #5a5340;
+  padding:6px 10px;font-size:12px;color:#c9c39a;min-width:160px;pointer-events:none;display:none;}
+</style>
+</head>
+<body>
+<h1>OMBRE DEL FATO — MAPPE DI TEST</h1>
+<div class="sub">Solo per sviluppo e debug · <i>Non è un documento finale</i></div>
+<div id="tooltip"></div>
+
+<div class="mapwrap">
+<h2>RIFUGIO DI VHAREN BRAE (hub) — 16×16</h2>
+<div class="legend">
+  <span><b style="color:#d8c878">·</b> = pavimento</span>
+  <span><b style="color:#5a5340">█</b> = muro</span>
+  <span><b style="color:#4a9a5e">T</b> = Taverna</span>
+  <span><b style="color:#9a86c9">E</b> = Emporio</span>
+  <span><b style="color:#8fb573">L</b> = Tempio</span>
+  <span><b style="color:#c9c39a">C</b> = Commissione</span>
+  <span><b style="color:#d8c878">N</b> = Nexus</span>
+  <span><b style="color:#cdaa4e">★</b> = Start</span>
+</div>
+<canvas id="hub"></canvas>
+<div class="coords" id="hubcoords"></div>
+</div>
+
+<div class="mapwrap">
+<h2>CATACOMBE DELLA CITTÀ MORTA (cat) — 22×22</h2>
+<div class="legend">
+  <span><b style="color:#d8c878">·</b> = pavimento</span>
+  <span><b style="color:#5a5340">█</b> = muro</span>
+  <span><b style="color:#c25450">!</b> = trappola</span>
+  <span><b style="color:#0a6a3a">D</b> = buio magico</span>
+  <span><b style="color:#9a5a20">~</b> = spinner</span>
+  <span><b style="color:#9a86c9">↯</b> = teletrasporto</span>
+  <span><b style="color:#d8c878">S</b> = muro segreto</span>
+  <span><b style="color:#e8c060">R</b> = porta enigma</span>
+  <span><b style="color:#cdaa4e">✦</b> = forziere</span>
+  <span><b style="color:#c25450">☠</b> = scontro</span>
+  <span><b style="color:#d80000">☠☠</b> = BOSS</span>
+  <span><b style="color:#8fb573">①②③</b> = lore/indizio</span>
+  <span><b style="color:#cdaa4e">★</b> = Start (portale)</span>
+</div>
+<canvas id="cat"></canvas>
+<div class="coords" id="catcoords"></div>
+</div>
+
+<div class="mapwrap">
+<h2>KORR, IL REGNO DI CENERE (korr) — 22×22 · danno da calore ogni 10 passi</h2>
+<div class="legend">
+  <span><b style="color:#d8c878">·</b> = pavimento</span>
+  <span><b style="color:#5a5340">█</b> = muro</span>
+  <span><b style="color:#c25450">!</b> = trappola</span>
+  <span><b style="color:#0a6a3a">D</b> = buio magico</span>
+  <span><b style="color:#9a5a20">~</b> = spinner</span>
+  <span><b style="color:#9a86c9">↯</b> = teletrasporto</span>
+  <span><b style="color:#d8c878">S</b> = muro segreto</span>
+  <span><b style="color:#e8c060">R</b> = porta enigma (CENERE)</span>
+  <span><b style="color:#cdaa4e">✦</b> = forziere</span>
+  <span><b style="color:#c25450">☠</b> = scontro</span>
+  <span><b style="color:#d80000">✠</b> = BOSS (Madre Brace)</span>
+  <span><b style="color:#8fb573">①②③</b> = lore/indizio</span>
+  <span><b style="color:#cdaa4e">★</b> = Start (portale)</span>
+</div>
+<canvas id="korr"></canvas>
+<div class="coords" id="korrcoords"></div>
+</div>
+
+<div class="mapwrap"><h2>CATACOMBE f2 — CRIPTE INFERIORI (cat2)</h2>
+<div class="legend"><span><b style="color:#cdaa4e">▲▼</b> = scale su/giù</span><span><b style="color:#c25450">!</b> trappola · <b style="color:#9a5a20">~</b> spinner · <b style="color:#cdaa4e">✦</b> forziere · <b style="color:#c25450">☠</b> scontro · <b style="color:#8fb573">①</b> lore</span></div>
+<canvas id="cat2"></canvas><div class="coords" id="cat2coords"></div></div>
+
+<div class="mapwrap"><h2>CATACOMBE f3 — SEPOLCRO DEL BECCHINO (cat3)</h2>
+<div class="legend"><span><b style="color:#cdaa4e">▲</b> = scala su</span><span><b style="color:#d80000">✠</b> BOSS Becchino · <b style="color:#cdaa4e">✦</b> forziere · <b style="color:#c25450">☠ !</b> scontro/trappola</span></div>
+<canvas id="cat3"></canvas><div class="coords" id="cat3coords"></div></div>
+
+<div class="mapwrap"><h2>KORR f2 — GALLERIE DI MAGMA (korr2) · calore ogni 10 passi</h2>
+<div class="legend"><span><b style="color:#cdaa4e">▲▼</b> = scale su/giù</span><span><b style="color:#c25450">!</b> trappola · <b style="color:#9a5a20">~</b> spinner · <b style="color:#cdaa4e">✦</b> forziere · <b style="color:#c25450">☠</b> scontro</span></div>
+<canvas id="korr2"></canvas><div class="coords" id="korr2coords"></div></div>
+
+<div class="mapwrap"><h2>KORR f3 — FUCINA DI MADRE BRACE (korr3) · calore 1d8 ogni 10 passi</h2>
+<div class="legend"><span><b style="color:#cdaa4e">▲</b> = scala su</span><span><b style="color:#d80000">✠</b> BOSS Madre Brace · <b style="color:#cdaa4e">✦</b> forziere · <b style="color:#c25450">☠ !</b> scontro/trappola</span></div>
+<canvas id="korr3"></canvas><div class="coords" id="korr3coords"></div></div>
+
+<div class="mapwrap"><h2>PIANTO DI GHIACCIO f1 — SOGLIA (ghi) · SPINNER ovunque</h2>
+<div class="legend"><span><b style="color:#cdaa4e">▼</b> scala giù (enigma GHIACCIO) · <b style="color:#9a5a20">~</b> spinner · <b style="color:#cdaa4e">✦</b> forziere · <b style="color:#c25450">☠ !</b> scontro/trappola · <b style="color:#d8c878">S</b> segreto</span></div>
+<canvas id="ghi"></canvas><div class="coords" id="ghicoords"></div></div>
+
+<div class="mapwrap"><h2>PIANTO DI GHIACCIO f2 — CRIPTE GELATE (ghi2)</h2>
+<div class="legend"><span><b style="color:#cdaa4e">▲▼</b> scale · <b style="color:#9a5a20">~</b> spinner · <b style="color:#cdaa4e">✦</b> forziere · <b style="color:#c25450">☠ !</b> scontro/trappola</span></div>
+<canvas id="ghi2"></canvas><div class="coords" id="ghi2coords"></div></div>
+
+<div class="mapwrap"><h2>PIANTO DI GHIACCIO f3 — CATTEDRALE DEL CANTORE (ghi3)</h2>
+<div class="legend"><span><b style="color:#d80000">✠</b> BOSS Cantore Bianco (enigma SILENZIO) · <b style="color:#cdaa4e">✦</b> forziere · <b style="color:#c25450">☠ !</b> scontro/trappola</span></div>
+<canvas id="ghi3"></canvas><div class="coords" id="ghi3coords"></div></div>
+
+<div class="mapwrap"><h2>SELVA STRANGOLANTE f1 — RADICI ESTERNE (selva) · MURI MOBILI ogni 200 passi</h2>
+<div class="legend"><span><b style="color:#cdaa4e">▼</b> scala giù (enigma RADICE) · <b style="color:#8aa84a">⇆</b> muro mobile · <b style="color:#cdaa4e">✦</b> forziere · <b style="color:#c25450">☠ !</b> scontro/trappola</span></div>
+<canvas id="selva"></canvas><div class="coords" id="selvacoords"></div></div>
+
+<div class="mapwrap"><h2>SELVA STRANGOLANTE f2 — CUORE MARCESCENTE (selva2)</h2>
+<div class="legend"><span><b style="color:#cdaa4e">▲▼</b> scale · <b style="color:#8aa84a">⇆</b> muro mobile · <b style="color:#cdaa4e">✦</b> forziere · <b style="color:#c25450">☠ !</b> scontro/trappola</span></div>
+<canvas id="selva2"></canvas><div class="coords" id="selva2coords"></div></div>
+
+<div class="mapwrap"><h2>SELVA STRANGOLANTE f3 — ANTRO DELLA RADICE MADRE (selva3)</h2>
+<div class="legend"><span><b style="color:#d80000">✠</b> BOSS La Radice Madre (enigma TERRA) · <b style="color:#8aa84a">⇆</b> muro mobile · <b style="color:#cdaa4e">✦</b> forziere · <b style="color:#c25450">☠ !</b> scontro/trappola</span></div>
+<canvas id="selva3"></canvas><div class="coords" id="selva3coords"></div></div>
+
+<div class="mapwrap"><h2>FERRO-SOGNO f1 — SOGLIA DEI CIRCUITI (ferro) · ANTIMAGIC ovunque</h2>
+<div class="legend"><span><b style="color:#cdaa4e">▼</b> scala giù (enigma MACCHINA) · <b style="color:#cdaa4e">✦</b> forziere · <b style="color:#c25450">☠ !</b> scontro/trappola · <b style="color:#3ad88a">la magia è soffocata</b></span></div>
+<canvas id="ferro"></canvas><div class="coords" id="ferrocoords"></div></div>
+
+<div class="mapwrap"><h2>FERRO-SOGNO f2 — LABIRINTO DI CODICE (ferro2)</h2>
+<div class="legend"><span><b style="color:#cdaa4e">▲▼</b> scale · <b style="color:#cdaa4e">✦</b> forziere · <b style="color:#c25450">☠ !</b> scontro/trappola</span></div>
+<canvas id="ferro2"></canvas><div class="coords" id="ferro2coords"></div></div>
+
+<div class="mapwrap"><h2>FERRO-SOGNO f3 — NUCLEO DELL’ARCHITETTO (ferro3)</h2>
+<div class="legend"><span><b style="color:#d80000">✠</b> BOSS L’Architetto 0 (enigma ZERO) · <b style="color:#cdaa4e">✦</b> forziere · <b style="color:#c25450">☠ !</b> scontro/trappola</span></div>
+<canvas id="ferro3"></canvas><div class="coords" id="ferro3coords"></div></div>
+
+<div class="mapwrap"><h2>OSSARIO DEGLI DÈI f1 — SOGLIA DELLE OSSA (ossario) · SPIRIT_DRAIN ogni 10 passi</h2>
+<canvas id="ossario"></canvas><div class="coords" id="ossariocoords"></div></div>
+
+<div class="mapwrap"><h2>OSSARIO DEGLI DÈI f2 — RELIQUIARIO PROFANATO (ossario2) · SPIRIT_DRAIN</h2>
+<canvas id="ossario2"></canvas><div class="coords" id="ossario2coords"></div></div>
+
+<div class="mapwrap"><h2>OSSARIO DEGLI DÈI f3 — TRONO DEL PENULTIMO DIO (ossario3) · SPIRIT_DRAIN</h2>
+<div class="legend"><span><b style="color:#d80000">✠</b> BOSS Il Penultimo Dio (enigma DIO) · <b style="color:#cdaa4e">✦</b> forziere · <b style="color:#c25450">☠ !</b> scontro/trappola</span></div>
+<canvas id="ossario3"></canvas><div class="coords" id="ossario3coords"></div></div>
+
+<div class="mapwrap"><h2>IL TELAIO f1 — SOGLIA DEL VUOTO (telaio) · MURI MOBILI + SPIRIT_DRAIN + SPINNER/DARK · NIENTE USCITA</h2>
+<div class="legend"><span><b style="color:#e8c060">⇆</b> muro mobile (ogni 200 passi) · <b style="color:#9aa0c8">◐</b> spinner/buio · <b style="color:#c25450">☠ !</b> scontro/trappola</span></div>
+<canvas id="telaio"></canvas><div class="coords" id="telaiocoords"></div></div>
+
+<div class="mapwrap"><h2>IL TELAIO f2 — CUORE DEL SOGNATORE (telaio2) · ARENA DI THARKUN</h2>
+<div class="legend"><span><b style="color:#d80000">✠</b> BOSS Tharkun il Sognatore (enigma FATO; fasi mischia/magia/canto a rotazione) · finale a scelta (Ricuci/Ruba)</span></div>
+<canvas id="telaio2"></canvas><div class="coords" id="telaio2coords"></div></div>
+
+<div class="mapwrap">
+<h2>LEGENDA COORDINATE</h2>
+<p style="color:#7d7860;font-size:11px;line-height:1.6;">
+Le coordinate sono (X, Y) dove X cresce verso Est e Y cresce verso Sud.<br>
+Il punto (0,0) è l'angolo in alto a sinistra di ogni griglia.<br>
+Passa il mouse su una cella per vedere le sue coordinate e il tipo di evento.<br>
+</p>
+</div>
+
+<script>
+/* ============ DATI MAPPE ============ */
+const MAPS={
+  hub:{
+    nome:'Rifugio di Vharen Brae', W:16, H:16,
+    grid:[
+      '################',
+      '#..............#',
+      '#.##........##.#',
+      '#.##........##.#',
+      '#..............#',
+      '#..............#',
+      '#....######....#',
+      '#....######....#',
+      '#....######....#',
+      '#....######....#',
+      '#..............#',
+      '#..............#',
+      '#.##........##.#',
+      '#.##........##.#',
+      '#..............#',
+      '################'
+    ],
+    start:{x:7,y:12},
+    events:{
+      '2,4': {sym:'T',col:'#4a9a5e',desc:'Taverna dell\'Ultima Candela (riposo/backup)'},
+      '13,4':{sym:'E',col:'#9a86c9',desc:'Emporio di Garz il Monco (negozio)'},
+      '2,11':{sym:'L',col:'#8fb573',desc:'Tempio della Trama (resurrezioni)'},
+      '13,11':{sym:'C',col:'#c9c39a',desc:'Commissione di Revisione (level up)'},
+      '7,5': {sym:'N',col:'#d8c878',desc:'Nexus dei Portali (viaggi)'},
+      '7,12':{sym:'msg',col:'#7d7860',desc:'Lore: il cielo di Vharen Brae'}
+    }
+  },
+  cat:{
+    nome:'Catacombe della Città Morta', W:22, H:22,
+    grid:[
+      '######################',
+      '#.............#.....##',
+      '#.#######.#####.....##',
+      '#...#...#...#.#.....##',
+      '###.#.#.###.#.###R####',
+      '#...#.#.#...#.#.....##',
+      '#.###.#.#.###.###.####',
+      '#.#...#...#...#.....##',
+      '###.#######.#######.##',
+      '#...#.....#.......S.##',
+      '#.###.###.###.#.#.#.##',
+      '#.#.#.#.#...#...#.#.##',
+      '#.#.#.#.#.#.#####.#.##',
+      '#.#...#.#.#.#.....#.##',
+      '#.#.###.#.###.#####.##',
+      '#.......#...#.#.....##',
+      '#....##.###.#.#####.##',
+      '#.#...#...#.........##',
+      '#.#.#####.#.#######.##',
+      '#.#.......#.........##',
+      '######################',
+      '######################'
+    ],
+    start:{x:1,y:19},
+    events:{
+      '1,19': {sym:'★',col:'#cdaa4e',desc:'Start / Portale verso il Rifugio'},
+      '1,9':  {sym:'①',col:'#8fb573',desc:'Lore: ossa che si muovono (una sola volta)'},
+      '13,13':{sym:'②',col:'#8fb573',desc:'Indizio codice SALT (parete incisa)'},
+      '19,17':{sym:'③',col:'#8fb573',desc:'Indizio codice FERM (dito scheletrico)'},
+      '15,5': {sym:'④',col:'#8fb573',desc:'Indizio porta enigma (voce della porta)'},
+      '5,3':  {sym:'!',col:'#c25450',desc:'Trappola: ago avvelenato'},
+      '9,7':  {sym:'!',col:'#c25450',desc:'Trappola: ago avvelenato'},
+      '11,17':{sym:'!',col:'#c25450',desc:'Trappola: ago avvelenato'},
+      '17,15':{sym:'!',col:'#c25450',desc:'Trappola: ago avvelenato'},
+      '3,11': {sym:'!',col:'#c25450',desc:'Trappola: ago avvelenato'},
+      '15,7': {sym:'D',col:'#0a6a3a',desc:'Zona buio magico (4 celle: 15-18, y=7)'},
+      '16,7': {sym:'D',col:'#0a6a3a',desc:'Zona buio magico'},
+      '17,7': {sym:'D',col:'#0a6a3a',desc:'Zona buio magico'},
+      '18,7': {sym:'D',col:'#0a6a3a',desc:'Zona buio magico'},
+      '9,15': {sym:'~',col:'#9a5a20',desc:'Spinner: direzione casuale'},
+      '11,9': {sym:'~',col:'#9a5a20',desc:'Spinner: direzione casuale'},
+      '7,17': {sym:'↯',col:'#9a86c9',desc:'Teletrasporto silenzioso → (1,5)'},
+      '2,15': {sym:'✦',col:'#cdaa4e',desc:'Forziere 1: 140 oro + Pozione'},
+      '4,16': {sym:'✦',col:'#cdaa4e',desc:'Forziere 2: 80 oro + Pozione + Antidoto'},
+      '19,9': {sym:'✦',col:'#d8c878',desc:'Forziere 3 (SEGRETO): 60 oro + Corno di Bronzo'},
+      '17,6': {sym:'☠',col:'#c25450',desc:'Scontro: 2 Ghoul + 3 Scheletri (guardiani)'},
+      '17,2': {sym:'▼',col:'#cdaa4e',desc:'Scala → Cripte Inferiori (cat2)'},
+      '18,9': {sym:'S',col:'#d8c878',desc:'Muro segreto → alcova forziere 3'},
+      '17,4': {sym:'R',col:'#e8c060',desc:'Porta enigma (risposta: BUIO/TENEBRA/OSCURITÀ)'}
+    }
+  },
+  korr:{
+    nome:'Korr, il Regno di Cenere', W:22, H:22,
+    grid:[
+      '######################',
+      '#..............#######',
+      '#...........#..#....##',
+      '#..##..##..##..#....##',
+      '#..#...#...##..#....##',
+      '#...........#..##R####',
+      '#..##..##..##..##....#',
+      '#..#...#...##..#.....#',
+      '#......#....#........#',
+      '#..##..##..#...##....#',
+      '#..#.......#...#.....#',
+      '#......#.............#',
+      '#..##..##..##..##....#',
+      '#..#...#...#...#.....#',
+      '#......#.............#',
+      '#.###.####.##..##....#',
+      '#..#...#...#...#.....#',
+      '##S#.................#',
+      '##.##..##..##..##....#',
+      '####...#...#...#.....#',
+      '#....................#',
+      '######################'
+    ],
+    start:{x:1,y:20},
+    events:{
+      '1,20': {sym:'★',col:'#cdaa4e',desc:'Start / Portale verso il Rifugio'},
+      '4,5':  {sym:'①',col:'#8fb573',desc:'Lore: serve un Filtro di Brace contro il calore'},
+      '14,11':{sym:'②',col:'#8fb573',desc:'Indizio: MADRE BRACE dorme oltre la porta'},
+      '17,6': {sym:'③',col:'#8fb573',desc:'Voce della porta enigma'},
+      '6,10': {sym:'!',col:'#c25450',desc:'Trappola'},
+      '12,14':{sym:'!',col:'#c25450',desc:'Trappola'},
+      '18,16':{sym:'!',col:'#c25450',desc:'Trappola'},
+      '8,13': {sym:'D',col:'#0a6a3a',desc:'Zona buio magico'},
+      '9,13': {sym:'D',col:'#0a6a3a',desc:'Zona buio magico'},
+      '10,13':{sym:'D',col:'#0a6a3a',desc:'Zona buio magico'},
+      '14,8': {sym:'~',col:'#9a5a20',desc:'Spinner: direzione casuale'},
+      '5,11': {sym:'~',col:'#9a5a20',desc:'Spinner: direzione casuale'},
+      '19,18':{sym:'↯',col:'#9a86c9',desc:'Teletrasporto silenzioso → (1,8)'},
+      '5,8':  {sym:'✦',col:'#cdaa4e',desc:'Forziere: 120 oro + 2 Filtri di Brace'},
+      '19,11':{sym:'✦',col:'#cdaa4e',desc:'Forziere: 90 oro + 2 Pozioni'},
+      '2,18': {sym:'✦',col:'#d8c878',desc:'Forziere (SEGRETO): 200 oro + 2 Filtri + Pozione'},
+      '17,7': {sym:'☠',col:'#c25450',desc:'Scontro: 2 Salamandre + 2 Mastini di Magma'},
+      '17,3': {sym:'▼',col:'#cdaa4e',desc:'Scala → Gallerie di Magma (korr2)'},
+      '2,17': {sym:'S',col:'#d8c878',desc:'Muro segreto → alcova forziere'},
+      '17,5': {sym:'R',col:'#e8c060',desc:'Porta enigma (risposta: CENERE)'}
+    }
+  },
+  cat2:{
+    nome:'Catacombe — Cripte Inferiori', W:22, H:22,
+    grid:[
+      '######################','#.#...#.....#.......##','#.#.#.##..#.#.###.#.##',
+      '#.#.#.....#...#...#.##','#.#.#########.#.###.##','#.#.....#.....#...#.##',
+      '#.#####.#.#######.####','#.......#.#.....#...##','#########.###...###.##',
+      '#.......#.#...#.#...##','#.#.#####.#.#.#...####','#.#.....#.#.#...#...##',
+      '#######.#.#.#.#####.##','#.......#...#.#.....##','#.#.#########.#.###.##',
+      '#.#.#.....#...#.#...##','#.###.#.###.###.#.####','#.#...#...#.#...#.#.##',
+      '#.#.####..#.#.###.#.##','#.......#.....#.....##','######################','######################'],
+    start:{x:1,y:1},
+    events:{
+      '1,1':  {sym:'▲',col:'#cdaa4e',desc:'Scala → su (Catacombe f1)'},
+      '7,9':  {sym:'▼',col:'#cdaa4e',desc:'Scala → giù (Sepolcro, cat3)'},
+      '11,1': {sym:'①',col:'#8fb573',desc:'Lore'},
+      '16,5': {sym:'!',col:'#c25450',desc:'Trappola'},'7,15':{sym:'!',col:'#c25450',desc:'Trappola'},'18,11':{sym:'!',col:'#c25450',desc:'Trappola'},
+      '19,8': {sym:'~',col:'#9a5a20',desc:'Spinner'},
+      '2,13': {sym:'✦',col:'#cdaa4e',desc:'Forziere'},'19,1':{sym:'✦',col:'#cdaa4e',desc:'Forziere'},
+      '19,15':{sym:'☠',col:'#c25450',desc:'Scontro: 2 Ghoul + Spettro'}
+    }
+  },
+  cat3:{
+    nome:'Catacombe — Sepolcro del Becchino', W:22, H:22,
+    grid:[
+      '######################','#.#.........#.......##','#.###.#####.#.#####.##',
+      '#...#...#...#.....#.##','###.#.#.#.#####.###.##','#...#.#.........#...##',
+      '#.###.###########.#.##','#.#.....#...#.....#.##','#.#####.#.#.#.#.###.##',
+      '#.....#.#.#.#.#.#...##','#####.#.#.###.#.#.####','#...#.#...#...#.#.#.##',
+      '###.#.#####.##..#.#.##','#...#...#...#...#.#.##','#.###.#.#.###.#.#.#.##',
+      '#...#...#...#.#.#.#.##','#.#...###.#.###.#.#.##','#.#.#...#.#.#.......##',
+      '#.#..##.###.#.#####.##','#.#.........#.......##','######################','######################'],
+    start:{x:1,y:1},
+    events:{
+      '1,1':  {sym:'▲',col:'#cdaa4e',desc:'Scala → su (cat2)'},
+      '7,1':  {sym:'①',col:'#8fb573',desc:'Lore'},
+      '17,3': {sym:'!',col:'#c25450',desc:'Trappola'},'16,7':{sym:'!',col:'#c25450',desc:'Trappola'},
+      '17,1': {sym:'✦',col:'#cdaa4e',desc:'Forziere'},'11,19':{sym:'✦',col:'#cdaa4e',desc:'Forziere'},
+      '13,9': {sym:'☠',col:'#c25450',desc:'Scontro: orda del Becchino'},
+      '11,9': {sym:'✠',col:'#d80000',desc:'BOSS: Il Becchino Ridente (HP 96) → Sigillo I'}
+    }
+  },
+  korr2:{
+    nome:'Korr — Gallerie di Magma', W:22, H:22,
+    grid:[
+      '######################','#...#.......#.....#.##','###.###.###.#.###.#.##',
+      '#.........#.#.#.....##','#.###.###...#.#####.##','#...#.....#.#...#...##',
+      '###.#####.#.#.#.#.####','#.........#...#.#...##','#.#####.#.#.###.######',
+      '#.#...#...#...#.....##','#.#.#.###.###.#####.##','#...#...#...#.......##',
+      '#.#####.###.#######.##','#...#.#.#.....#.....##','###.#.#.#.#####.######',
+      '#...#.#.#...#...#...##','#.###.#.###.#.#####.##','#.#...#.#...#.......##',
+      '#.###.#.###########.##','#.....#.............##','######################','######################'],
+    start:{x:1,y:1},
+    events:{
+      '1,1':  {sym:'▲',col:'#cdaa4e',desc:'Scala → su (Korr f1)'},
+      '17,15':{sym:'▼',col:'#cdaa4e',desc:'Scala → giù (Fucina, korr3)'},
+      '14,1': {sym:'①',col:'#8fb573',desc:'Lore'},
+      '13,2': {sym:'!',col:'#c25450',desc:'Trappola'},'18,5':{sym:'!',col:'#c25450',desc:'Trappola'},
+      '11,2': {sym:'~',col:'#9a5a20',desc:'Spinner'},
+      '16,17':{sym:'✦',col:'#cdaa4e',desc:'Forziere (Filtri)'},'17,1':{sym:'✦',col:'#cdaa4e',desc:'Forziere'},
+      '13,5': {sym:'☠',col:'#c25450',desc:'Scontro: Mastini + Mago Cinereo'}
+    }
+  },
+  korr3:{
+    nome:'Korr — Fucina di Madre Brace', W:22, H:22,
+    grid:[
+      '######################','#.#.....#...#...#...##','#.###.#.###...#.#.#.##',
+      '#.....#...#...#.....##','#########.#.#######.##','#.#.....#.#.#.......##',
+      '#.#...###.###.#####.##','#...#...#.#...#.....##','#.#####.#.#.###.######',
+      '#...#.#...#.#.#.#...##','###.#.#####.#.#.###.##','#...#.#.....#.#.....##',
+      '#.###.#.#.###.##.##.##','#...#...#.#.#.....#.##','###.#.#.#.#.#.#.##..##',
+      '#.#...#.#.#...#.....##','#.###.###.#.##########','#.....#...#...#.....##',
+      '#.#####.#####.###.#.##','#.......#.........#.##','######################','######################'],
+    start:{x:1,y:1},
+    events:{
+      '1,1':  {sym:'▲',col:'#cdaa4e',desc:'Scala → su (korr2)'},
+      '2,13': {sym:'①',col:'#8fb573',desc:'Lore: serve un Filtro di Brace'},
+      '1,7':  {sym:'!',col:'#c25450',desc:'Trappola'},'5,9':{sym:'!',col:'#c25450',desc:'Trappola'},
+      '19,1': {sym:'✦',col:'#cdaa4e',desc:'Forziere'},'5,14':{sym:'✦',col:'#cdaa4e',desc:'Forziere (Filtri)'},
+      '13,9': {sym:'☠',col:'#c25450',desc:'Scontro: guardie della Fucina'},
+      '19,19':{sym:'✠',col:'#d80000',desc:'BOSS: Madre Brace (HP 130) → Sigillo II'}
+    }
+  },
+  ghi:{
+    nome:'Pianto di Ghiaccio — Soglia', W:22, H:22,
+    grid:[
+      '######################','#.#.R.........#.....##','#.#####.#####.#.###.##',
+      '#.....#.#...#...#...##','#####.##..#.#.###.####','#...#.#...#.#.#.#...##',
+      '#.#.#.#.###.#.#S###.##','#.#.#...#.#.#.#...#.##','#.#.#####.#.#.#.###.##',
+      '#.#.......#.#...#...##','#.#####.###.#.###.#.##','#...#...#...#.#...#.##',
+      '###.#.###.#####..##.##','#...#.#...#.....#...##','#.#####.###.#####.####',
+      '#.......#.......#.#.##','#.#.#.###.###.###.#.##','#.#...#...#...#...#.##',
+      '#.#####.###.#.#.###.##','#.......#...#.......##','######################','######################'],
+    start:{x:1,y:1},
+    events:{
+      '1,1':{sym:'★',col:'#cdaa4e',desc:'Start / Portale verso il Rifugio'},
+      '3,1':{sym:'▼',col:'#cdaa4e',desc:'Scala → giù (ghi2), oltre l’enigma'},
+      '4,1':{sym:'R',col:'#e8c060',desc:'Porta enigma (risposta: GHIACCIO/GELO)'},
+      '3,19':{sym:'①',col:'#8fb573',desc:'Indizio enigma'},
+      '11,4':{sym:'~',col:'#9a5a20',desc:'Spinner'},'11,10':{sym:'~',col:'#9a5a20',desc:'Spinner'},'9,15':{sym:'~',col:'#9a5a20',desc:'Spinner'},'1,15':{sym:'~',col:'#9a5a20',desc:'Spinner'},'9,13':{sym:'~',col:'#9a5a20',desc:'Spinner'},'1,8':{sym:'~',col:'#9a5a20',desc:'Spinner'},'6,15':{sym:'~',col:'#9a5a20',desc:'Spinner'},
+      '7,18':{sym:'!',col:'#c25450',desc:'Trappola'},'10,19':{sym:'!',col:'#c25450',desc:'Trappola'},
+      '19,17':{sym:'✦',col:'#cdaa4e',desc:'Forziere (tier 5)'},'15,5':{sym:'✦',col:'#d8c878',desc:'Forziere segreto: Arco Silente +2'},
+      '15,15':{sym:'☠',col:'#c25450',desc:'Scontro: Lupi di Ghiaccio + Spettro'}
+    }
+  },
+  ghi2:{
+    nome:'Pianto di Ghiaccio — Cripte Gelate', W:22, H:22,
+    grid:[
+      '######################','#.#...#.#...........##','#.#.#.#.#.#########.##',
+      '#.#.#.#.#.#.#.......##','#.#.#.#.#.#.#.#####.##','#.#.#...#...#...#.#.##',
+      '#.#.######..###...#.##','#.#.#.....#...#.#.#.##','#.#.#.###.#.###.#.#.##',
+      '#.#.....#...#...#...##','#.#####.#...#.########','#...#.#.#...#.......##',
+      '###.#.#.#######.#.#.##','#.#.#...#.....#.#.#.##','#.#.#.#####.#S#.#.#.##',
+      '#.#.#.......#.#...#.##','#.#.#####.#########.##','#.#.#.....#.....#...##',
+      '#.#.#######.###.#.#.##','#...........#.....#.##','######################','######################'],
+    start:{x:1,y:1},
+    events:{
+      '1,1':{sym:'▲',col:'#cdaa4e',desc:'Scala → su (ghi)'},
+      '7,1':{sym:'▼',col:'#cdaa4e',desc:'Scala → giù (ghi3)'},
+      '19,19':{sym:'①',col:'#8fb573',desc:'Lore: il canto si avvicina'},
+      '9,5':{sym:'~',col:'#9a5a20',desc:'Spinner'},'14,9':{sym:'~',col:'#9a5a20',desc:'Spinner'},'19,8':{sym:'~',col:'#9a5a20',desc:'Spinner'},'17,11':{sym:'~',col:'#9a5a20',desc:'Spinner'},'14,5':{sym:'~',col:'#9a5a20',desc:'Spinner'},'8,19':{sym:'~',col:'#9a5a20',desc:'Spinner'},
+      '11,1':{sym:'!',col:'#c25450',desc:'Trappola'},'17,19':{sym:'!',col:'#c25450',desc:'Trappola'},
+      '17,1':{sym:'✦',col:'#cdaa4e',desc:'Forziere (tier 5)'},'13,15':{sym:'✦',col:'#cdaa4e',desc:'Forziere (tier 6)'},
+      '17,6':{sym:'☠',col:'#c25450',desc:'Scontro: Troll del Gelo (rigenera) + Cantori'}
+    }
+  },
+  ghi3:{
+    nome:'Pianto di Ghiaccio — Cattedrale del Cantore', W:22, H:22,
+    grid:[
+      '######################','#.....#.............##','#####.#.#######.######',
+      '#.......#.......#...##','#.#####.#########.#.##','#...#.............#.##',
+      '###.#.###########.#.##','#...#...#...#...#.#.##','#.#####.#.###.#.###.##',
+      '#...#.#.#...#.#.....##','###.#.#.###.#.#####.##','#.#.....#.....#...#.##',
+      '#S#.###.#.#.#.#.#.####','#.#...#...#.#...#...##','#.###.#######.####..##',
+      '#...#.#.....#.#...#.##','#.#.#.#.###.##..#.#.##','#...#.#...#.#...#...##',
+      '#.###.###.#.#.#####.##','#.........#...#.R...##','######################','######################'],
+    start:{x:1,y:1},
+    events:{
+      '1,1':{sym:'▲',col:'#cdaa4e',desc:'Scala → su (ghi2)'},
+      '15,5':{sym:'①',col:'#8fb573',desc:'Lore: la porta del coro'},
+      '16,19':{sym:'R',col:'#e8c060',desc:'Porta enigma (risposta: SILENZIO/ECO)'},
+      '15,7':{sym:'~',col:'#9a5a20',desc:'Spinner'},'19,5':{sym:'~',col:'#9a5a20',desc:'Spinner'},'10,5':{sym:'~',col:'#9a5a20',desc:'Spinner'},'15,9':{sym:'~',col:'#9a5a20',desc:'Spinner'},'13,5':{sym:'~',col:'#9a5a20',desc:'Spinner'},'3,13':{sym:'~',col:'#9a5a20',desc:'Spinner'},'7,5':{sym:'~',col:'#9a5a20',desc:'Spinner'},
+      '18,3':{sym:'!',col:'#c25450',desc:'Trappola'},'17,6':{sym:'!',col:'#c25450',desc:'Trappola'},
+      '18,9':{sym:'✦',col:'#cdaa4e',desc:'Forziere (tier 6)'},'1,11':{sym:'✦',col:'#d8c878',desc:'Forziere segreto: Maglia Elfica +2'},
+      '19,8':{sym:'☠',col:'#c25450',desc:'Scontro: guardie della Cattedrale'},
+      '15,19':{sym:'✠',col:'#d80000',desc:'BOSS: Il Cantore Bianco (HP 180, rigenera) → Sigillo III'}
+    }
+  },
+  selva:{
+    nome:'Selva Strangolante — Radici Esterne', W:22, H:22,
+    grid:[
+      '######################','#.#...#.....#.#.....##','#.#.#.###...#.#.###.##',
+      '#...#.....#.#.....#.##','#.#.###.###.###.###.##','#...#.R...#...#.#...##',
+      '#######.#.###.###.#.##','#.......#...#.....#.##','#..########.#######.##',
+      '#...#.#.......#.....##','#.#...#.#####.#.#.####','#.#.#...#...#...#...##',
+      '###.#####.#.#######.##','#...#.....#.....#...##','#.#.#.#########.#.#.##',
+      '#.#.#...#.....#...#.##','#.#####.#.#.#.#####.##','#.#...#.#.#.#.#.....##',
+      '#.#.#.#.###.#.#####.##','#...#.......#.......##','######################','######################'],
+    start:{x:1,y:1},
+    events:{
+      '1,1':{sym:'★',col:'#cdaa4e',desc:'Start / Portale verso il Rifugio'},
+      '3,1':{sym:'①',col:'#8fb573',desc:'Lore: i muri si spostano ogni 200 passi'},
+      '7,5':{sym:'①',col:'#8fb573',desc:'Indizio enigma RADICE'},
+      '6,5':{sym:'R',col:'#e8c060',desc:'Porta enigma (risposta: RADICE)'},
+      '5,5':{sym:'▼',col:'#cdaa4e',desc:'Scala → giù (selva2), oltre l’enigma'},
+      '11,9':{sym:'!',col:'#c25450',desc:'Trappola'},'3,13':{sym:'!',col:'#c25450',desc:'Trappola'},
+      '5,9':{sym:'✦',col:'#cdaa4e',desc:'Forziere (tier 5)'},'1,11':{sym:'✦',col:'#cdaa4e',desc:'Forziere (tier 4)'},
+      '15,17':{sym:'✦',col:'#d8c878',desc:'Forziere firmato: oro + pozioni/antidoti'},
+      '11,15':{sym:'☠',col:'#c25450',desc:'Scontro: Rampicanti + Sciame di Spore'},
+      '2,8':{sym:'⇆',col:'#8aa84a',desc:'Muro mobile'},'4,10':{sym:'⇆',col:'#8aa84a',desc:'Muro mobile'},'2,3':{sym:'⇆',col:'#8aa84a',desc:'Muro mobile'},'7,4':{sym:'⇆',col:'#8aa84a',desc:'Muro mobile'},'10,2':{sym:'⇆',col:'#8aa84a',desc:'Muro mobile'},'19,14':{sym:'⇆',col:'#8aa84a',desc:'Muro mobile'},'16,9':{sym:'⇆',col:'#8aa84a',desc:'Muro mobile'}
+    }
+  },
+  selva2:{
+    nome:'Selva Strangolante — Cuore Marcescente', W:22, H:22,
+    grid:[
+      '######################','#.....#.............##','#####.#.#######.#.#.##',
+      '#...#.........#.#.#.##','#.#.#########.#.#.#.##','#.#.........#.#.#.#.##',
+      '#.#######.###.###.#.##','#.........#...#...#.##','#.###.###.#.###.###.##',
+      '#.#.#.......#...#...##','#.#.###########.#.####','#.#.............#...##',
+      '#.###.#.#.#.#######.##','#...#.#...#.#.......##','###.#####.#.##..###.##',
+      '#.#.#...#.#.......#.##','#.#.#.#.###.#####.####','#.#...#...#.#...#...##',
+      '#.#####.#.###.#.###.##','#.............#.....##','######################','######################'],
+    start:{x:1,y:1},
+    events:{
+      '1,1':{sym:'▲',col:'#cdaa4e',desc:'Scala → su (selva)'},
+      '14,1':{sym:'①',col:'#8fb573',desc:'Lore: la linfa si fa scura'},
+      '5,11':{sym:'!',col:'#c25450',desc:'Trappola'},'15,9':{sym:'!',col:'#c25450',desc:'Trappola'},
+      '15,5':{sym:'✦',col:'#cdaa4e',desc:'Forziere (tier 5)'},'3,9':{sym:'✦',col:'#cdaa4e',desc:'Forziere (tier 5)'},'13,13':{sym:'✦',col:'#cdaa4e',desc:'Forziere (tier 6)'},
+      '9,13':{sym:'☠',col:'#c25450',desc:'Scontro: Druido Marcio + Rampicanti'},
+      '19,15':{sym:'▼',col:'#cdaa4e',desc:'Scala → giù (selva3)'},
+      '6,7':{sym:'⇆',col:'#8aa84a',desc:'Muro mobile'},'8,11':{sym:'⇆',col:'#8aa84a',desc:'Muro mobile'},'14,14':{sym:'⇆',col:'#8aa84a',desc:'Muro mobile'},'7,18':{sym:'⇆',col:'#8aa84a',desc:'Muro mobile'},'15,14':{sym:'⇆',col:'#8aa84a',desc:'Muro mobile'},'7,2':{sym:'⇆',col:'#8aa84a',desc:'Muro mobile'},'9,8':{sym:'⇆',col:'#8aa84a',desc:'Muro mobile'}
+    }
+  },
+  selva3:{
+    nome:'Selva Strangolante — Antro della Radice Madre', W:22, H:22,
+    grid:[
+      '######################','#.......#...........##','#######.#.#########.##',
+      '#...#.#.#.#.......#.##','#.#.#.#.#.#.##.##.#.##','#.#...#...#.#...#...##',
+      '#.#.#.#####.###.######','#.#.......#...#.....##','#.#.#.#######.#.#.#.##',
+      '#.#.#.....#...#.#.#.##','#.#.#.###.#.#####.#R##','#.#.#.#...#.#.....#.##',
+      '#.###.#.###.#.########','#.#...#.....#.......##','#.#..########.#####.##',
+      '#.#.........#...#...##','#.####.####.###.#.####','#...........#...#...##',
+      '#.##.##.###.#######.##','#.....#.............##','######################','######################'],
+    start:{x:1,y:1},
+    events:{
+      '1,1':{sym:'▲',col:'#cdaa4e',desc:'Scala → su (selva2)'},
+      '9,1':{sym:'①',col:'#8fb573',desc:'Lore: il cuore della Selva'},
+      '17,11':{sym:'①',col:'#8fb573',desc:'Indizio enigma TERRA'},
+      '19,10':{sym:'R',col:'#e8c060',desc:'Porta enigma (risposta: TERRA)'},
+      '13,5':{sym:'✦',col:'#cdaa4e',desc:'Forziere (tier 6)'},'3,11':{sym:'✦',col:'#cdaa4e',desc:'Forziere (tier 6)'},
+      '5,19':{sym:'✦',col:'#d8c878',desc:'Forziere firmato: Maglia Elfica +2 + pozioni'},
+      '13,13':{sym:'☠',col:'#c25450',desc:'Scontro: Orrore di Radice + Sciami'},'3,7':{sym:'☠',col:'#c25450',desc:'Scontro: due Druidi Marci'},
+      '19,11':{sym:'✠',col:'#d80000',desc:'BOSS: La Radice Madre (HP 230) → Sigillo IV + Lama di Linfa'},
+      '4,5':{sym:'⇆',col:'#8aa84a',desc:'Muro mobile'},'4,14':{sym:'⇆',col:'#8aa84a',desc:'Muro mobile'},'6,16':{sym:'⇆',col:'#8aa84a',desc:'Muro mobile'},'4,18':{sym:'⇆',col:'#8aa84a',desc:'Muro mobile'},'5,8':{sym:'⇆',col:'#8aa84a',desc:'Muro mobile'},'10,17':{sym:'⇆',col:'#8aa84a',desc:'Muro mobile'},'14,4':{sym:'⇆',col:'#8aa84a',desc:'Muro mobile'}
+    }
+  },
+  ferro:{
+    nome:'Ferro-Sogno — Soglia dei Circuiti', W:22, H:22,
+    grid:[
+      '######################','#...............#...##','###############.#.#.##',
+      '#.......#.....#.#.#.##','###...###.#.###.#...##','#...#.#...#.....#.#.##',
+      '#.#####.#########.#.##','#.......#.........#.##','#.#######.#####.###R##',
+      '#.......#...#.#...#.##','#.#####.###.#.###.####','#.....#...#.....#...##',
+      '#.###.###.#.#.#.#.#.##','#...#.#...#.#.#...#.##','###.#.#.#.#.#####.#.##',
+      '#.#.#.#...#.......#.##','#.#.#.###.#.#######.##','#.#.#...#.#.....#...##',
+      '#.#.###.#.#.#.#.#.#.##','#.....#.....#.....#.##','######################','######################'],
+    start:{x:1,y:1},
+    events:{
+      '1,1':{sym:'★',col:'#cdaa4e',desc:'Start / Portale verso il Rifugio'},
+      '1,3':{sym:'①',col:'#3ad88a',desc:'Avviso: ANTIMAGIC — magia e canti spenti'},
+      '7,3':{sym:'①',col:'#3ad88a',desc:'Indizio enigma MACCHINA'},
+      '19,8':{sym:'R',col:'#e8c060',desc:'Porta enigma (risposta: MACCHINA/AUTOMA/GOLEM)'},
+      '19,9':{sym:'▼',col:'#cdaa4e',desc:'Scala → giù (ferro2), oltre l’enigma'},
+      '15,7':{sym:'!',col:'#c25450',desc:'Trappola'},'17,11':{sym:'!',col:'#c25450',desc:'Trappola'},
+      '13,13':{sym:'✦',col:'#d8c878',desc:'Forziere firmato: Balestra dell’Eco +3 (dardi vs Spettri)'},
+      '19,19':{sym:'✦',col:'#cdaa4e',desc:'Forziere (tier 5)'},'1,15':{sym:'✦',col:'#cdaa4e',desc:'Forziere (tier 6)'},
+      '17,4':{sym:'☠',col:'#c25450',desc:'Scontro: Droni Logici + Spettro di Logica'}
+    }
+  },
+  ferro2:{
+    nome:'Ferro-Sogno — Labirinto di Codice', W:22, H:22,
+    grid:[
+      '######################','#.#...#...#.......#.##','#.#.#.#.###.#.###.#.##',
+      '#.#.#.#.#...#.#.#.#.##','#.#.#.#.#.###...#.#.##','#...#.#...#...#.#.#.##',
+      '#####.#.###.###.#.#.##','#...#.#...#...#...#.##','#.#.#.##.####.#.###.##',
+      '#.#.#.#.......#...#.##','#.#.#.#.####.###..#.##','#.#.#...#.........#.##',
+      '#.#.#.###.#########.##','#.#.....#...#.......##','#.#.###.###.#.#####.##',
+      '#.#.#.....#...#...#.##','#.###.#.#.#####...#.##','#.....#.#.#...#.#...##',
+      '#.#.###.###.#.#.######','#.....#.....#.......##','######################','######################'],
+    start:{x:1,y:1},
+    events:{
+      '1,1':{sym:'▲',col:'#cdaa4e',desc:'Scala → su (ferro)'},
+      '15,3':{sym:'①',col:'#3ad88a',desc:'Lore: l’Architetto sogna ancora'},
+      '9,7':{sym:'!',col:'#c25450',desc:'Trappola'},'3,15':{sym:'!',col:'#c25450',desc:'Trappola'},
+      '19,1':{sym:'✦',col:'#cdaa4e',desc:'Forziere (tier 6)'},'9,1':{sym:'✦',col:'#cdaa4e',desc:'Forziere (tier 5)'},'5,19':{sym:'✦',col:'#cdaa4e',desc:'Forziere (tier 6)'},
+      '9,17':{sym:'☠',col:'#c25450',desc:'Scontro: Tessitore di Codice (drena SP) + Droni'},
+      '19,19':{sym:'▼',col:'#cdaa4e',desc:'Scala → giù (ferro3)'}
+    }
+  },
+  ferro3:{
+    nome:'Ferro-Sogno — Nucleo dell’Architetto', W:22, H:22,
+    grid:[
+      '######################','#.#.................##','#.#######.###.#####.##',
+      '#.......#...#.#.....##','######..###.#.###.####','#...#.......#...#...##',
+      '#.###.#########.#.#.##','#.#.........#.......##','#...###.#.#.#.#####.##',
+      '#...#...#.#...#...#.##','#.###.###.#####.#.#.##','#...#.#.#...#...#...##',
+      '###.#.#.###.#.########','#.#.#...#...#...#.R.##','#.#.###.#.#####.###.##',
+      '#...#...#...#.#.....##','#.#######.#.#.#####.##','#.#.....#.#.......#.##',
+      '#.##..#.###.#.###.#.##','#.....#.....#...#...##','######################','######################'],
+    start:{x:1,y:1},
+    events:{
+      '1,1':{sym:'▲',col:'#cdaa4e',desc:'Scala → su (ferro2)'},
+      '3,1':{sym:'①',col:'#3ad88a',desc:'Lore: il Nucleo è vicino'},
+      '3,5':{sym:'①',col:'#3ad88a',desc:'Indizio enigma ZERO'},
+      '18,13':{sym:'R',col:'#e8c060',desc:'Porta enigma (risposta: ZERO/NIENTE/NULLA)'},
+      '17,13':{sym:'✠',col:'#d80000',desc:'BOSS: L’Architetto 0 (HP 270) → Sigillo V + Balestra dell’Eco'},
+      '15,3':{sym:'✦',col:'#cdaa4e',desc:'Forziere (tier 6)'},'3,17':{sym:'✦',col:'#cdaa4e',desc:'Forziere (tier 6)'},
+      '15,19':{sym:'✦',col:'#d8c878',desc:'Forziere firmato: Maglia Elfica +2 + pozioni'},
+      '5,17':{sym:'☠',col:'#c25450',desc:'Scontro: Golem di Ferro-Sogno + Droni'},'9,17':{sym:'☠',col:'#c25450',desc:'Scontro: Spettri di Logica (immuni mischia) + Tessitore'}
+    }
+  },
+  ossario:{
+    nome:'L’Ossario degli Dèi — Soglia delle Ossa', W:22, H:22,
+    grid:[
+      '######################','#.#...#.#...........##','#.#.#.#.#.#####.###.##',
+      '#...#.#.#...#...#...##','#####.#.###.#.#####.##','#...#.#.....#.....#.##',
+      '#.#.#.#.#########.#.##','#.#...#...#.....#.#.##','#.#########.###.#.#.##',
+      '#.#.........#.#...#.##','#.###.#######.#####.##','#...#.#...#.......#.##',
+      '###.#.#.###.###.#.#.##','#.#.#.#.......#.#.#.##','#.#.#.#####.###.###.##',
+      '#.#.#.....#.#...#...##','#.#.#####.#.#.###.####','#.#.#...#.#.#...#.#.##',
+      '#.#.#.#.#.#.###.#.#.##','#.....#...#...R.....##','######################','######################'],
+    start:{x:1,y:1},
+    events:{
+      '1,1':{sym:'★',col:'#cdaa4e',desc:'Start / Portale verso il Rifugio'},
+      '1,9':{sym:'①',col:'#c9a23a',desc:'Avviso: SPIRIT_DRAIN — gli incantatori perdono SP camminando'},
+      '11,4':{sym:'①',col:'#c9a23a',desc:'Lore: nicchie di dèi morti'},
+      '13,15':{sym:'①',col:'#c9a23a',desc:'Indizio enigma OSSA'},
+      '14,19':{sym:'R',col:'#e8c060',desc:'Porta enigma (risposta: OSSA/OSSO/SCHELETRO)'},
+      '5,13':{sym:'!',col:'#c25450',desc:'Trappola'},'15,8':{sym:'!',col:'#c25450',desc:'Trappola'},
+      '5,17':{sym:'✦',col:'#cdaa4e',desc:'Forziere (tier 5)'},'13,1':{sym:'✦',col:'#cdaa4e',desc:'Forziere (tier 6)'},
+      '17,13':{sym:'✦',col:'#d8c878',desc:'Forziere (tier 7 — oggetti divini)'},
+      '8,7':{sym:'☠',col:'#c25450',desc:'Scontro: Accoliti Divini (drenano SP) + Cherubino d’Osso'},
+      '9,11':{sym:'▼',col:'#cdaa4e',desc:'Scala → giù (ossario2)'}
+    }
+  },
+  ossario2:{
+    nome:'L’Ossario degli Dèi — Reliquiario Profanato', W:22, H:22,
+    grid:[
+      '######################','#...#...............##','###.#.#############.##',
+      '#.#.#.#.....#...#...##','#.#.###.###.#.#.#.####','#.#.....#.#...#.#...##',
+      '#.#######.#####.###.##','#.....#.......#.....##','#.#####.###.#.#####.##',
+      '#.#.....#...#...#...##','#.#.#####.#####.#.####','#.#...#.#...#...#.#.##',
+      '#.###.#.###.#.###.#.##','#...#.#...#.#...#.#.##','#.###.###.#.###.#.#.##',
+      '#...#.#...#.#...#...##','#.#.#.#.###.#######.##','#.#...#...#.#.....#.##',
+      '#.#######.#.#.###.#.##','#.........#.....R...##','######################','######################'],
+    start:{x:1,y:1},
+    events:{
+      '1,1':{sym:'▲',col:'#cdaa4e',desc:'Scala → su (ossario)'},
+      '5,1':{sym:'①',col:'#c9a23a',desc:'Lore: reliquie degli dèi divorati'},
+      '9,10':{sym:'!',col:'#c25450',desc:'Trappola'},'15,15':{sym:'!',col:'#c25450',desc:'Trappola'},
+      '17,11':{sym:'✦',col:'#cdaa4e',desc:'Forziere (tier 6)'},'19,12':{sym:'✦',col:'#cdaa4e',desc:'Forziere (tier 5)'},
+      '6,9':{sym:'✦',col:'#d8c878',desc:'Forziere (tier 7 — oggetti divini)'},
+      '9,15':{sym:'☠',col:'#c25450',desc:'Scontro: Reliquia Vivente (drena SP) + Cherubini'},
+      '16,19':{sym:'R',col:'#e8c060',desc:'Porta enigma (scorciatoia)'},
+      '7,11':{sym:'▼',col:'#cdaa4e',desc:'Scala → giù (ossario3)'}
+    }
+  },
+  ossario3:{
+    nome:'L’Ossario degli Dèi — Trono del Penultimo Dio', W:22, H:22,
+    grid:[
+      '######################','#.#.......#.......#.##','#.#.#####.###.###.#.##',
+      '#.#.#.....#...#...#.##','#.#.#.#####.###.###.##','#...#.....#...#.....##',
+      '#########.#.#.#####.##','#.....#...#.#.#...#.##','#.#.#.#.###.#.#.###.##',
+      '#.#.#.#.#...#.#.....##','#.#.#.#.#####.###.####','#.#.#.#.....#...#...##',
+      '#.#.#######.###.###.##','#.#.......#...#...#.##','#.#####.#####.#.#.####',
+      '#.#...#.....#.#.#...##','#.###.#####.#.#####.##','#.......#...#.....#.##',
+      '#######.#.#######.R.##','#.......#...........##','######################','######################'],
+    start:{x:1,y:1},
+    events:{
+      '1,1':{sym:'▲',col:'#cdaa4e',desc:'Scala → su (ossario2)'},
+      '13,1':{sym:'①',col:'#c9a23a',desc:'Lore: il trono del Penultimo Dio è vicino'},
+      '19,16':{sym:'①',col:'#c9a23a',desc:'Indizio enigma DIO/PENULTIMO'},
+      '18,18':{sym:'R',col:'#e8c060',desc:'Porta enigma (risposta: DIO/PENULTIMO/DEI)'},
+      '17,7':{sym:'✠',col:'#d80000',desc:'BOSS: Il Penultimo Dio (HP 320) → Sigillo VI + Lama del Dio Morente; cura l’invecchiamento'},
+      '13,13':{sym:'✦',col:'#cdaa4e',desc:'Forziere (tier 6)'},'19,4':{sym:'✦',col:'#cdaa4e',desc:'Forziere (tier 7)'},
+      '3,15':{sym:'✦',col:'#d8c878',desc:'Forziere firmato: Usbergo Divino +3 + filtri/pozioni'},
+      '5,5':{sym:'!',col:'#c25450',desc:'Trappola'},'4,13':{sym:'!',col:'#c25450',desc:'Trappola'},
+      '15,11':{sym:'☠',col:'#c25450',desc:'Scontro: Titano d’Avorio + Accoliti'},'1,11':{sym:'☠',col:'#c25450',desc:'Scontro: Reliquie Viventi (drenano SP)'}
+    }
+  },
+  telaio:{
+    nome:'Il Telaio — Soglia del Vuoto', W:22, H:22,
+    grid:[
+      '######################','#.#.........#.....#.##','#.###.#####.#.###.#.##',
+      '#.....#...#...#...#.##','#####.#.#.#####.###.##','#.#.....#...#.#.....##',
+      '#.#.###.#.#.#.#####.##','#.#.#.#...#...#.....##','#.#.#.#.#.#.###.######',
+      '#.#...#...#.#...#...##','#.###.#.###.#.###.#.##','#.....#.#...#.#...#.##',
+      '#.#####.#.###.#.###.##','#.#.........#.#.....##','#.#.#######.#.#.###.##',
+      '#.#.....#...#.#...#.##','#.#####.#####.#.#.#.##','#...#.#.#.....#.#.#.##',
+      '###.#.#.#.#######.#.##','#.....#...........#.##','######################','######################'],
+    start:{x:1,y:1},
+    events:{
+      '1,1':{sym:'★',col:'#a8b8ff',desc:'Arrivo dal Nexus — NESSUNA uscita: solo avanti o la fine'},
+      '5,4':{sym:'⇆',col:'#e8c060',desc:'Muro mobile (commuta ogni 200 passi)'},'9,6':{sym:'⇆',col:'#e8c060',desc:'Muro mobile'},
+      '7,8':{sym:'⇆',col:'#e8c060',desc:'Muro mobile'},'8,13':{sym:'⇆',col:'#e8c060',desc:'Muro mobile'},'15,12':{sym:'⇆',col:'#e8c060',desc:'Muro mobile'},
+      '13,3':{sym:'!',col:'#c25450',desc:'Trappola'},'11,17':{sym:'!',col:'#c25450',desc:'Trappola'},
+      '19,7':{sym:'◐',col:'#9aa0c8',desc:'Buio'},'1,13':{sym:'◐',col:'#9aa0c8',desc:'Buio'},
+      '8,7':{sym:'◑',col:'#9aa0c8',desc:'Spinner'},'5,11':{sym:'◑',col:'#9aa0c8',desc:'Spinner'},
+      '3,5':{sym:'①',col:'#a8b8ff',desc:'Lore: tutte le dimensioni intrecciate qui'},
+      '7,12':{sym:'✦',col:'#cdaa4e',desc:'Forziere (tier 7)'},'2,17':{sym:'✦',col:'#cdaa4e',desc:'Forziere (tier 7)'},
+      '5,15':{sym:'☠',col:'#c25450',desc:'Scontro: Filo Reciso (immune mischia) + Incubo Tessuto (rigen)'},
+      '5,17':{sym:'▼',col:'#cdaa4e',desc:'Scala → giù (telaio2, arena di Tharkun)'}
+    }
+  },
+  telaio2:{
+    nome:'Il Telaio — Cuore del Sognatore', W:22, H:22,
+    grid:[
+      '######################','#.#.........#.......##','#.#.#.#######.###.#.##',
+      '#.#.#.#.........#.#.##','#.#.###.#######.#.#.##','#.#.....#...#...#.#.##',
+      '#.#.#####.#.#####.#.##','#.#.#...#.#...#...#.##','#.#.###.#.###.#.###.##',
+      '#.#.....#...#...#.#.##','#.#########.#####.#.##','#...#.....#...#.....##',
+      '###.#.###.###.#.######','#...#...#.#...#.#...##','#.###.#.#.#.###.#.####',
+      '#...#.#.#...#.#.#...##','###.###.#####.#.#.#.##','#...#...#...#...#.#.##',
+      '#.###.###.###.###R#.##','#.....#.............##','######################','######################'],
+    start:{x:1,y:1},
+    events:{
+      '1,1':{sym:'▲',col:'#cdaa4e',desc:'Scala → su (telaio f1)'},
+      '13,2':{sym:'①',col:'#a8b8ff',desc:'Lore: Tharkun siede al Telaio del Tempo'},
+      '3,3':{sym:'①',col:'#a8b8ff',desc:'Lore: ricuci… oppure ruba'},
+      '16,19':{sym:'①',col:'#a8b8ff',desc:'Indizio enigma FATO/DESTINO'},
+      '17,18':{sym:'R',col:'#e8c060',desc:'Porta enigma finale (risposta: FATO/DESTINO)'},
+      '5,13':{sym:'!',col:'#c25450',desc:'Trappola'},'13,11':{sym:'!',col:'#c25450',desc:'Trappola'},
+      '3,15':{sym:'✦',col:'#cdaa4e',desc:'Forziere (tier 7)'},'14,9':{sym:'✦',col:'#cdaa4e',desc:'Forziere (tier 7)'},
+      '5,3':{sym:'☠',col:'#c25450',desc:'Scontro: Incubi Tessuti (rigen) + Filo Reciso'},'13,5':{sym:'☠',col:'#c25450',desc:'Scontro: Fili Recisi (immuni mischia)'},
+      '19,13':{sym:'✠',col:'#d80000',desc:'BOSS FINALE: Tharkun il Sognatore (HP 520) — fasi mischia/magia/canto a rotazione → Sigillo VII + finale a scelta'}
+    }
+  }
+};
+
+/* ============ RENDERER ============ */
+const CS=24; // cell size px
+const TIP=document.getElementById('tooltip');
+
+function drawMap(id, map){
+  const cv=document.getElementById(id);
+  cv.width=map.W*CS; cv.height=map.H*CS;
+  const ctx=cv.getContext('2d');
+  const ev=map.events||{};
+
+  for(let y=0;y<map.H;y++){
+    for(let x=0;x<map.W;x++){
+      const c=map.grid[y][x];
+      const key=x+','+y;
+      const e=ev[key];
+      const px=x*CS, py=y*CS;
+
+      // fondo cella
+      if(c==='#'){
+        ctx.fillStyle='#1d1b12';ctx.fillRect(px,py,CS,CS);
+        ctx.fillStyle='#5a5340';ctx.fillRect(px+1,py+1,CS-2,CS-2);
+        ctx.fillStyle='#3a3522';ctx.fillRect(px+2,py+2,CS-4,CS-4);
+      } else {
+        ctx.fillStyle='#201e14';ctx.fillRect(px,py,CS,CS);
+        // griglia sottile
+        ctx.strokeStyle='#2a2820';ctx.lineWidth=0.5;
+        ctx.strokeRect(px+0.5,py+0.5,CS-1,CS-1);
+      }
+
+      // start
+      if(map.start.x===x&&map.start.y===y&&!e){
+        ctx.fillStyle='#cdaa4e';ctx.font='bold 13px monospace';ctx.textAlign='center';ctx.textBaseline='middle';
+        ctx.fillText('★',px+CS/2,py+CS/2);continue;
+      }
+
+      // evento sovrapposto
+      if(e){
+        // sfondo tinto
+        ctx.fillStyle=e.col+'33';ctx.fillRect(px,py,CS,CS);
+        // simbolo
+        ctx.fillStyle=e.col;ctx.font='bold '+(e.sym.length>1?'10':'13')+'px monospace';
+        ctx.textAlign='center';ctx.textBaseline='middle';
+        ctx.fillText(e.sym,px+CS/2,py+CS/2);
+        continue;
+      }
+
+      // caratteri speciali della griglia (S, R, D)
+      if(c==='S'){
+        ctx.fillStyle='#2a2416';ctx.fillRect(px,py,CS,CS);
+        ctx.fillStyle='#d8c878';ctx.font='bold 11px monospace';ctx.textAlign='center';ctx.textBaseline='middle';
+        ctx.fillText('S',px+CS/2,py+CS/2);
+      } else if(c==='R'){
+        ctx.fillStyle='#1a1206';ctx.fillRect(px,py,CS,CS);
+        ctx.fillStyle='#e8c060';ctx.font='bold 11px monospace';ctx.textAlign='center';ctx.textBaseline='middle';
+        ctx.fillText('R',px+CS/2,py+CS/2);
+      } else if(c==='.'){
+        // punti cardinali ogni 5 celle per orientamento
+        if(x%5===0&&y%5===0&&!(x===0&&y===0)){
+          ctx.fillStyle='#3a3522';ctx.font='8px monospace';ctx.textAlign='center';ctx.textBaseline='middle';
+          ctx.fillText(x+','+y,px+CS/2,py+CS/2);
+        }
+      }
+    }
+  }
+
+  // griglia di riferimento ogni 5 celle
+  ctx.strokeStyle='#5a534088';ctx.lineWidth=0.5;ctx.setLineDash([2,3]);
+  for(let x=0;x<=map.W;x+=5){ctx.beginPath();ctx.moveTo(x*CS,0);ctx.lineTo(x*CS,map.H*CS);ctx.stroke();}
+  for(let y=0;y<=map.H;y+=5){ctx.beginPath();ctx.moveTo(0,y*CS);ctx.lineTo(map.W*CS,y*CS);ctx.stroke();}
+  ctx.setLineDash([]);
+
+  // numeri assi X (in cima)
+  ctx.fillStyle='#5a5340';ctx.font='8px monospace';ctx.textAlign='center';ctx.textBaseline='top';
+  for(let x=0;x<map.W;x++) if(x%2===0) ctx.fillText(x,x*CS+CS/2,2);
+
+  // numeri assi Y (a sinistra) — riscriviamo sopra
+  ctx.textAlign='right';ctx.textBaseline='middle';
+  for(let y=0;y<map.H;y++) if(y%2===0) ctx.fillText(y,(0)*CS-2+CS-2,y*CS+CS/2);
+
+  // tooltip al passaggio del mouse
+  cv.addEventListener('mousemove',ev2=>{
+    const r=cv.getBoundingClientRect();
+    const mx=ev2.clientX-r.left, my=ev2.clientY-r.top;
+    const cx=Math.floor(mx/CS), cy=Math.floor(my/CS);
+    if(cx<0||cy<0||cx>=map.W||cy>=map.H){TIP.style.display='none';return;}
+    const k=cx+','+cy;
+    const cell=map.grid[cy][cx];
+    const evt=ev[k];
+    let txt='('+cx+', '+cy+')  '+
+      (cell==='#'?'muro':cell==='.'?'pavimento':cell==='S'?'muro segreto':cell==='R'?'porta enigma':cell);
+    if(evt)txt+='\n'+evt.desc;
+    TIP.textContent=txt; TIP.style.display='block';
+  });
+  cv.addEventListener('mouseleave',()=>{TIP.style.display='none';});
+
+  // aggiorna coordinate
+  document.getElementById(id+'coords').textContent=
+    'Dimensioni: '+map.W+'×'+map.H+' celle  |  Celle apribili: '+
+    map.grid.flat().join('').replace(/#/g,'').length+
+    '  |  Griglia di riferimento ogni 5 celle';
+}
+
+// Render di entrambe le mappe
+for(const [id,map] of Object.entries(MAPS)) drawMap(id,map);
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Memoria e transcript di Claude Code — NON pubblicare
+.claude/
+
+# Materiale protetto da copyright — NON committare mai
+*.pdf
+bt3-manual.pdf
+
+# Documento di design con spoiler (trama, finali) — tenuto privato
+GDD_Ladro_del_Destino.md
+
+# File di sistema / editor
+.DS_Store
+Thumbs.db
+*~
+*.swp
+.vscode/
+.idea/
+
+# Salvataggi di gioco esportati durante i test
+ombre_del_fato_*.json
