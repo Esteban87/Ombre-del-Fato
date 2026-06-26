@@ -22,7 +22,7 @@
 È un **singolo file HTML**: nessuna installazione, nessuna dipendenza, nessun passo di build.
 
 - **Scarica e apri** `ombre_del_fato.html` in un qualunque browser moderno, **oppure**
-- Gioca online tramite GitHub Pages: _(abilita Pages sul repository e inserisci qui il link)_
+- **[▶ Gioca online](https://esteban87.github.io/Ombre-del-Fato/ombre_del_fato.html)** (tramite GitHub Pages)
 
 Il gioco salva automaticamente nel browser (localStorage) e permette l'**esportazione/importazione del salvataggio su file**, per spostarlo tra computer.
 
@@ -63,7 +63,7 @@ It is a loving homage to 1980s dungeon crawlers. **Note: the game is written ent
 It's a **single HTML file**: no install, no dependencies, no build step.
 
 - **Download and open** `ombre_del_fato.html` in any modern browser, **or**
-- Play online via GitHub Pages: _(enable Pages on the repo and put the link here)_
+- **[▶ Play online](https://esteban87.github.io/Ombre-del-Fato/ombre_del_fato.html)** (via GitHub Pages)
 
 The game auto-saves in the browser (localStorage) and supports **save export/import to a file** to move progress between machines.
 
