@@ -46,6 +46,9 @@ Il gioco salva automaticamente nel browser (localStorage) e permette l'**esporta
 ### Tecnologia
 HTML5 + JavaScript "vanilla" + `<canvas>`. Un unico file, nessun framework, nessuna build. Tutto (motore, dati, grafica, audio) è generato proceduralmente nel browser.
 
+### Feedback
+Hai trovato un bug o hai un suggerimento per migliorare il gioco? Apri una [Issue](https://github.com/Esteban87/Ombre-del-Fato/issues) — ogni proposta è benvenuta!
+
 ### Licenza e nota legale
 Codice e contenuti originali rilasciati sotto licenza **MIT** (vedi [LICENSE](LICENSE)).
 Questo è un **lavoro originale e amatoriale**, ispirato per *genere e stile* ai dungeon crawler classici. Non è affiliato, sponsorizzato o approvato da inXile, Electronic Arts o dai detentori del marchio *The Bard's Tale*, e non ne contiene alcun asset (testi, immagini, audio o dati).
@@ -86,6 +89,9 @@ The game auto-saves in the browser (localStorage) and supports **save export/imp
 
 ### Tech
 HTML5 + vanilla JavaScript + `<canvas>`. One file, no framework, no build. The engine, data, graphics and audio are all generated procedurally in the browser.
+
+### Feedback
+Found a bug or have an idea to improve the game? Open an [Issue](https://github.com/Esteban87/Ombre-del-Fato/issues) — every suggestion is welcome!
 
 ### License & legal note
 Original code and content are released under the **MIT License** (see [LICENSE](LICENSE)).
