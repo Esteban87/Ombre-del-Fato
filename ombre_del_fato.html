@@ -2093,8 +2093,62 @@ function fxTick(){
       fxctx.globalAlpha=0.8; fxctx.fillStyle=p.c; fxctx.fillRect(p.x|0,p.y|0,1,1); }
   }
   fxctx.globalAlpha=1;
+  torchFlicker();                                       // luce di torcia viva (solo dungeon)
+}
+// === Torcia viva: vignetta che respira + alito caldo, sul canvas #fx (punto 3 passata grafica) ===
+// La scena resta deterministica: il tremolio è solo un velo animato sopra, niente ridisegno del 3D.
+let flT=0, flN=0;
+function torchFlicker(){
+  if(!MAPS[G.map].dungeon)return;
+  if(lightDepth()<=0)return;                            // buio totale: niente fiamma
+  flT+=0.13; flN=flN*0.82+(Math.random()-0.5)*0.6;      // respiro lento + crepitio filtrato
+  const br=Math.sin(flT*1.7)*0.6+Math.sin(flT*2.9)*0.4+flN;
+  const rings=[[0.06,26,18],[0.08,14,9],[0.10,6,4]];    // vignetta a 3 anelli (morbida)
+  for(const r of rings){
+    const a=Math.max(0,r[0]+0.035*br);
+    const ix=Math.max(1,r[1]+Math.round(br*2)), iy=Math.max(1,r[2]+Math.round(br*1.5));
+    fxctx.fillStyle='rgba(0,0,0,'+a.toFixed(3)+')';
+    fxctx.fillRect(0,0,320,iy); fxctx.fillRect(0,200-iy,320,iy);
+    fxctx.fillRect(0,iy,ix,200-2*iy); fxctx.fillRect(320-ix,iy,ix,200-2*iy);
+  }
+  fxctx.fillStyle='rgba(255,176,84,'+Math.max(0,0.05+0.02*br).toFixed(3)+')'; // alone caldo
+  fxctx.fillRect(0,0,320,200);
 }
 setInterval(fxTick,90);
+// === Cornice pixel-art dei pannelli (punto 4 passata grafica) ===
+// Tile 24x24 generata a runtime (legno con bisello, filo d'oro, staffe dorate agli angoli)
+// applicata come border-image a .frame. Fallback silenzioso: se toDataURL non c'è resta il bordo CSS.
+function makePanelFrame(){
+  try{
+    const S=24, c=document.createElement('canvas'); c.width=S; c.height=S;
+    const x=c.getContext('2d');
+    const ring=(i,tl,br2)=>{ // anello a 1px: colore luce (alto/sx) e ombra (basso/dx)
+      x.fillStyle=tl; x.fillRect(i,i,S-2*i,1); x.fillRect(i,i,1,S-2*i);
+      x.fillStyle=br2; x.fillRect(i,S-1-i,S-2*i,1); x.fillRect(S-1-i,i,1,S-2*i);
+    };
+    ring(0,'#000','#000');
+    ring(1,'#7d7350','#14100a');                       // bisello
+    ring(2,'#3a3322','#2b2416'); ring(3,'#3a3322','#2b2416');
+    ring(4,'#332c1c','#241e12');                       // corpo legno
+    ring(5,'#a08a48','#6a5a2e');                       // filo d'oro
+    ring(6,'#1a160e','#0d0b06');
+    ring(7,'#000','#000');
+    x.fillStyle='#241e12';                             // grana: tacche sui lati
+    for(let i=9;i<S-9;i+=4){x.fillRect(i,3,1,1);x.fillRect(i,S-4,1,1);x.fillRect(3,i,1,1);x.fillRect(S-4,i,1,1);}
+    const dot=(dx,dy,col)=>{x.fillStyle=col;           // punto replicato sui 4 angoli
+      x.fillRect(dx,dy,1,1); x.fillRect(S-1-dx,dy,1,1);
+      x.fillRect(dx,S-1-dy,1,1); x.fillRect(S-1-dx,S-1-dy,1,1);};
+    for(let i=1;i<=6;i++){dot(i,1,'#b09550'); dot(1,i,'#b09550');}   // staffa d'oro
+    for(let i=2;i<=5;i++){dot(i,2,'#8a743a'); dot(2,i,'#8a743a');}
+    dot(3,3,'#e6cf66'); dot(4,4,'#d8c878');            // borchia
+    const url=c.toDataURL('image/png');
+    const st=document.createElement('style');
+    st.textContent='.frame{border:8px solid transparent;border-image:url("'+url+'") 8 repeat;box-shadow:none;}';
+    document.head.appendChild(st);
+    makePanelFrame._url=url;                           // per i test headless
+  }catch(e){/* ambiente senza toDataURL: si tiene la cornice CSS di base */}
+}
+makePanelFrame();
 function drawHint(){
   const e=(EVENTS[G.map]||{})[G.x+','+G.y];
   const done=e&&G.done[G.map+':'+G.x+','+G.y];
