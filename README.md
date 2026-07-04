@@ -7,7 +7,13 @@
 
 ![Schermata iniziale / Title screen](docs/intro.png)
 
-![Vista del dungeon / Dungeon view](docs/dungeon.png)
+| ![Vista del dungeon / Dungeon view](docs/dungeon.png) | ![Il Rifugio di notte / The city hub at night](docs/citta.png) |
+|:--:|:--:|
+| *Catacombe alla luce della torcia / Torch-lit catacombs* | *Le vie del Rifugio / The city streets* |
+
+| ![Bosco di Vharen / Vharen's Wood](docs/bosco.png) | ![Ritratto di un boss / A boss portrait](docs/boss.png) |
+|:--:|:--:|
+| *Il Bosco di Vharen / Vharen's Wood* | *Ritratto animato di un boss / An animated boss portrait* |
 
 ---
 
@@ -98,7 +104,3 @@ Original code and content are released under the **MIT License** (see [LICENSE](
 This is an **original, fan-made work**, inspired in *genre and style* by classic dungeon crawlers. It is not affiliated with, sponsored, or endorsed by inXile, Electronic Arts, or the holders of *The Bard's Tale* trademark, and it contains none of their assets (text, art, audio or data).
 
 ---
-
-<sub>Ritratto di un boss / A boss portrait:</sub>
-
-![Boss](docs/boss.png)
