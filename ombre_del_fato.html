@@ -1297,6 +1297,7 @@ const ITEMS={
  liuto:{nome:'Liuto Incrinato',tipo:'strum',songs:[1,2],max:4,cl:'BA',pr:80},
  corno:{nome:'Corno di Bronzo',tipo:'strum',songs:[1,2,3,4],max:6,cl:'BA',pr:600},
  pozione:{nome:'Pozione di Cura',tipo:'cons',pr:50,stack:true},
+ pozione2:{nome:'Pozione di Cura Maggiore',tipo:'cons',pr:150,stack:true},
  antidoto:{nome:'Antidoto',tipo:'cons',pr:40,stack:true},
  filtro:{nome:'Filtro di Brace',tipo:'cons',pr:70,stack:true},
  pergamena:{nome:'Pergamena del Ritorno',tipo:'cons',pr:200,stack:true},
@@ -1311,6 +1312,8 @@ const ITEMS={
  arco_silente:{nome:'Arco Silente +2',tipo:'tiro',dmg:'1d6',rng:40,bon:2,cl:'CA LA',pr:0,mag:true},
  balestra_eco:{nome:'Balestra dell’Eco +3',tipo:'tiro',dmg:'1d8',rng:50,bon:3,cl:'GU PA LA CA BA',pr:0,mag:true},
  cuoio_ombra:{nome:'Cuoio d’Ombra +1',tipo:'arm',acb:2,bon:1,cl:'GU PA LA CA BA',pr:0,mag:true},
+ tonaca_runica:{nome:'Tonaca Runica +1',tipo:'arm',acb:1,bon:1,cl:'*',pr:0,mag:true},
+ veste_stelle:{nome:'Veste delle Stelle +2',tipo:'arm',acb:2,bon:2,cl:'*',pr:0,mag:true},
  maglia_elfica:{nome:'Maglia Elfica +2',tipo:'arm',acb:4,bon:2,cl:'GU PA LA CA BA',pr:0,mag:true},
  piastre_drago:{nome:'Piastre del Drago +3',tipo:'arm',acb:6,bon:3,cl:'GU PA',pr:0,mag:true},
  lama_dio:{nome:'Lama del Dio Morente +4',tipo:'arma',dmg:'1d10',bon:4,el:'SACRO',cl:'GU PA CA',pr:0,mag:true},
@@ -1324,6 +1327,8 @@ const ITEMS={
  stiletto_eco:{nome:'Stiletto d’Eco +2',tipo:'arma',dmg:'1d6',bon:2,regenSp:1,cl:'GU PA LA CA BA',pr:0,rar:'raro',d:'Rigenera 1 SP/round a chi lo impugna'},
  brocchiere_specchio:{nome:'Brocchiere Speculare +1',tipo:'scudo',acb:2,bon:1,wardPct:20,cl:'GU PA CA BA',pr:0,rar:'raro',d:'20% di resistere a pietra/follia/invecchiamento'},
  arco_sussurro:{nome:'Arco Sussurrante +2',tipo:'tiro',dmg:'1d6',rng:45,bon:2,regenSp:1,cl:'CA LA',pr:0,rar:'raro',d:'Rigenera 1 SP/round all’arciere'},
+ bastone_crepuscolo:{nome:'Bastone del Crepuscolo +2',tipo:'arma',dmg:'1d6',bon:2,regenSp:1,cl:'*',pr:0,rar:'raro',d:'Rigenera 1 SP/round a chi lo impugna'},
+ talismano_filo:{nome:'Talismano del Filo +1',tipo:'scudo',acb:1,bon:1,wardPct:15,cl:'*',pr:0,rar:'raro',d:'Si stringe in pugno come uno scudo · 15% di resistere a pietra/follia/invecchiamento'},
  // --- UNICI (rar:'unico'): uno per dimensione, in forzieri firmati; nome proprio, effetto memorabile ---
  falce_anime:{nome:'Falce delle Anime',tipo:'arma',dmg:'1d10',bon:3,el:'SACRO',regenHp:2,cl:'GU PA',pr:0,rar:'unico',d:'+3 · 1d10 · rigenera 2 HP/round (Dim 1)'},
  corazza_brace:{nome:'Corazza di Brace Viva',tipo:'arm',acb:5,bon:2,regenHp:3,cl:'GU PA',pr:0,rar:'unico',d:'+2 AC · rigenera 3 HP/round (Dim 2)'},
@@ -1336,12 +1341,12 @@ const ITEMS={
 // Tabelle di bottino per tier (1=superficie … 5=fondo). Cresce con la profondità.
 const LOOT={
  1:{oro:'4d10+20', tav:[['pozione',34],['antidoto',20],['torcia',10],['spadacorta',12],['cuoio',10],['daga_velata',8],['coltelli',6]]},
- 2:{oro:'5d12+40', tav:[['pozione',28],['antidoto',14],['spada_rapida',16],['cuoio_ombra',12],['brocchiere',8],['arco',8],['martello',8],['borchiato',6]]},
- 3:{oro:'6d12+80', tav:[['pozione',22],['spada_rapida',14],['cuoio_ombra',12],['maglia',10],['arco_silente',10],['egida',8],['martello_tuono',8],['filtro',10],['spadalunga',6],['cuoio_linfa',4],['stiletto_eco',4]]},
- 4:{oro:'6d20+120',tav:[['pozione',16],['filtro',14],['spada_fiamma',14],['maglia_elfica',12],['egida',12],['martello_tuono',10],['arco_silente',8],['arpa_ossidiana',8],['spadone',6],['scaglia_gelo',4],['brocchiere_specchio',4],['stiletto_eco',4]]},
- 5:{oro:'8d20+160',tav:[['filtro',16],['spada_fiamma',16],['maglia_elfica',14],['piastre_drago',12],['spadone_runico',12],['egida',10],['arpa_ossidiana',8],['pozione',12],['scaglia_gelo',5],['brocchiere_specchio',5],['arco_sussurro',5]]},
- 6:{oro:'10d20+220',tav:[['spada_fiamma',12],['spadone_runico',12],['spada_linfa',12],['balestra_eco',12],['piastre_drago',12],['maglia_elfica',10],['egida',10],['arco_silente',8],['arpa_ossidiana',6],['pozione',8],['scaglia_gelo',4],['arco_sussurro',4]]},
- 7:{oro:'12d20+300',tav:[['lama_dio',12],['usbergo_divino',12],['spadone_runico',12],['piastre_drago',12],['balestra_eco',10],['spada_linfa',10],['egida',10],['flauto',6],['arpa_ossidiana',8],['filtro',8]]}
+ 2:{oro:'5d12+40', tav:[['pozione',28],['antidoto',14],['filtro',10],['spada_rapida',16],['cuoio_ombra',12],['brocchiere',8],['arco',8],['martello',8],['borchiato',6]]},
+ 3:{oro:'6d12+80', tav:[['pozione',22],['spada_rapida',14],['cuoio_ombra',12],['tonaca_runica',8],['maglia',10],['arco_silente',10],['egida',8],['martello_tuono',8],['filtro',10],['spadalunga',6],['cuoio_linfa',4],['stiletto_eco',4]]},
+ 4:{oro:'6d20+120',tav:[['pozione',16],['pozione2',6],['filtro',8],['spada_fiamma',14],['maglia_elfica',12],['tonaca_runica',6],['egida',12],['martello_tuono',10],['arco_silente',8],['arpa_ossidiana',8],['spadone',6],['scaglia_gelo',4],['brocchiere_specchio',4],['stiletto_eco',4],['bastone_crepuscolo',4]]},
+ 5:{oro:'8d20+160',tav:[['filtro',6],['spada_fiamma',16],['maglia_elfica',14],['piastre_drago',12],['spadone_runico',12],['egida',10],['arpa_ossidiana',8],['pozione',12],['pozione2',8],['scaglia_gelo',5],['brocchiere_specchio',5],['arco_sussurro',5],['bastone_crepuscolo',5],['talismano_filo',4]]},
+ 6:{oro:'10d20+220',tav:[['spada_fiamma',12],['spadone_runico',12],['spada_linfa',12],['balestra_eco',12],['piastre_drago',12],['maglia_elfica',10],['veste_stelle',8],['egida',10],['arco_silente',8],['arpa_ossidiana',6],['pozione',8],['pozione2',8],['scaglia_gelo',4],['arco_sussurro',4],['talismano_filo',4]]},
+ 7:{oro:'12d20+300',tav:[['lama_dio',12],['usbergo_divino',12],['spadone_runico',12],['piastre_drago',12],['balestra_eco',10],['spada_linfa',10],['veste_stelle',8],['egida',10],['flauto',6],['arpa_ossidiana',8],['pozione2',10]]}
 };
 function rollLoot(tier){
   const T=LOOT[tier]||LOOT[1];
@@ -5266,8 +5271,8 @@ function itemIcon(it){
       if(id==='pergamena'){ P(3,3,10,10,'#d8c7a0'); P(3,3,10,2,'#b0a070'); P(3,11,10,2,'#b0a070');
         P(6,6,5,1,'#5a4a2a'); P(6,8,4,1,'#5a4a2a'); }
       else if(id==='torcia'){ P(7,6,2,8,'#7a4a22'); P(6,2,4,4,'#e6a93a'); P(7,1,2,3,'#f0d050'); }
-      else { const liq=id==='antidoto'?'#6fae4f':id==='filtro'?'#d98c5f':'#c25450';
-        P(6,2,4,2,'#cdd2dc'); P(5,4,6,9,'#aeb6c4'); P(6,6,4,6,liq); }
+      else { const liq=id==='antidoto'?'#6fae4f':id==='filtro'?'#d98c5f':id==='pozione2'?'#e0507a':'#c25450';
+        P(6,2,4,2,id==='pozione2'?'#e6cf66':'#cdd2dc'); P(5,4,6,9,'#aeb6c4'); P(6,6,4,6,liq); }
     } else { P(4,4,8,8,'#8a8f9c'); }
     if(mag){ [[13,2],[1,6],[12,12]].forEach(s=>{ P(s[0],s[1],1,1,'#fff0b0');
       P(s[0]-1,s[1],1,1,'#e6cf66'); P(s[0]+1,s[1],1,1,'#e6cf66');
@@ -5356,6 +5361,9 @@ function itemMenu(p,it){
     if(it.id==='pozione')btns.push(['Usa (cura 2d8)',()=>pickTarget('Chi beve la pozione?',t=>{
       packDel(p,it);const h=d(2,8);t.hp=Math.min(t.hpm,t.hp+h);
       log(t.nome+' beve la pozione: +'+h+' HP.','good');renderParty();})]);
+    if(it.id==='pozione2')btns.push(['Usa (cura 4d8)',()=>pickTarget('Chi beve la pozione maggiore?',t=>{
+      packDel(p,it);const h=d(4,8);t.hp=Math.min(t.hpm,t.hp+h);
+      log(t.nome+' beve la pozione maggiore: +'+h+' HP.','good');renderParty();})]);
     if(it.id==='antidoto')btns.push(['Usa',()=>pickTarget('Chi beve l\u2019antidoto?',t=>{
       packDel(p,it);if(t.status==='AVV'){t.status='OK';log('Il veleno abbandona '+t.nome+'.','good');}
       else log('Niente veleno da curare. Sprecato.','sys');renderParty();})]);
@@ -5583,9 +5591,16 @@ function openService(s){
       const entries=[]; G.party.forEach(p=>p.pack.forEach(it=>entries.push([p,it])));
       if(!entries.length){modal('VENDI','Non avete nulla da vendere.',[['Indietro',()=>openService('emporio')]]);return;}
       const btns=entries.map(([p,it])=>[itLabel(it)+' \u2014 '+p.nome+' \u00b7 '+sellPrice(it)+' oro',()=>{
-        const pr=sellPrice(it), nome=it.unid?(MISTERO[ITEMS[it.id].tipo]||'Oggetto'):ITEMS[it.id].nome;
-        if(it.n!==undefined)packDel(p,it,1); else p.pack.splice(p.pack.indexOf(it),1);
-        G.oro+=pr; log('Venduto: '+nome+' per '+pr+' oro.','good'); renderParty(); sellFlow();},rarClass(it),itemIcon(it)]);
+        const doSell=()=>{
+          const pr=sellPrice(it), nome=it.unid?(MISTERO[ITEMS[it.id].tipo]||'Oggetto'):ITEMS[it.id].nome;
+          if(it.n!==undefined)packDel(p,it,1); else p.pack.splice(p.pack.indexOf(it),1);
+          G.oro+=pr; log('Venduto: '+nome+' per '+pr+' oro.','good'); renderParty(); sellFlow();};
+        const r=it.unid?'':rarOf(it.id);
+        if(r==='raro'||r==='unico'){
+          modal('VENDERE '+ITEMS[it.id].nome+'?','"Sicuro, straniero? Roba cos\u00ec non ripassa due volte dal mio banco."\n\nOggetto '+(r==='unico'?'UNICO \u2605':'RARO \u25c6')+' \u2014 venduto per '+sellPrice(it)+' oro, non torner\u00e0 indietro.',
+            [['S\u00ec, vendi',doSell],['No, tienilo',()=>sellFlow()]]);
+          return;}
+        doSell();},rarClass(it),itemIcon(it)]);
       // batch: vendi tutti i COMUNI (non magici/rari/unici, non misteriosi, niente consumabili) \u2014 sicuro
       const junk=[]; G.party.forEach(p=>p.pack.forEach(it=>{
         if(!it.unid&&ITEMS[it.id].tipo!=='cons'&&rarOf(it.id)==='comune')junk.push([p,it]);}));
@@ -6020,7 +6035,7 @@ function pcAct(pl){
   if(pl.a==='U'){
     const it=pl.it;
     if(!p.pack.includes(it)){log('L\u2019oggetto di '+p.nome+' non c\u2019\u00e8 pi\u00f9.','sys');return;}
-    if(it.id==='pozione'){packDel(p,it);const h=d(2,8);
+    if(it.id==='pozione'||it.id==='pozione2'){packDel(p,it);const h=it.id==='pozione2'?d(4,8):d(2,8);
       pl.tp.hp=Math.min(pl.tp.hpm,pl.tp.hp+h);log(p.nome+' passa una pozione: '+pl.tp.nome+' +'+h+' HP.','good');}
     else if(it.id==='antidoto'){packDel(p,it);
       if(pl.tp.status==='AVV'){pl.tp.status='OK';log('Il veleno abbandona '+pl.tp.nome+'.','good');}
